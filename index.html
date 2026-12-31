@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111214">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Strongday">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Strongday — Train with intent</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111214;--panel:#1a1c20;--panel2:#22252a;--line:#30343b;--muted:#9a9fa8;--text:#f4f5f6;--lime:#c8f169;--blue:#8eb8ff;--red:#ff8c82}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;letter-spacing:-.02em}
+    button,input{font:inherit} button{cursor:pointer} .app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}
+    header{display:flex;justify-content:space-between;align-items:center;padding:24px 0 20px}
+    .brand{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--lime)} .date{font-size:12px;color:var(--muted)}
+    h1{font-size:clamp(34px,8vw,52px);line-height:1.02;letter-spacing:-.065em;margin:10px 0 10px;font-weight:750}
+    .sub{color:var(--muted);margin:0 0 24px;font-size:15px}
+    .hero{background:linear-gradient(145deg,#242a22,#1a1c20 70%);border:1px solid #394333;border-radius:24px;padding:22px;margin-bottom:16px}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--lime);font-weight:750}
+    .hero h2{font-size:25px;letter-spacing:-.045em;margin:7px 0 5px}.hero p{margin:0;color:#c1c6bd;font-size:14px}
+    .hero-row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:20px}
+    .metric strong{display:block;font-size:30px;letter-spacing:-.06em}.metric span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+    .progress{height:6px;background:#3a4037;border-radius:99px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .2s}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 12px}.section-head h3{margin:0;font-size:18px;letter-spacing:-.04em}.hint{font-size:12px;color:var(--muted)}
+    .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+    .day{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:10px 2px;text-align:center;color:var(--muted);min-width:0}
+    .day b{display:block;font-size:11px;font-weight:650}.day span{display:block;font-size:14px;margin-top:3px;color:var(--text)}
+    .day.active{border-color:var(--lime);background:#252c20;color:var(--lime)}.day.done span:after{content:" ·";color:var(--lime)}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:12px}
+    .card-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.card h4{font-size:16px;margin:0 0 3px}.meta{font-size:12px;color:var(--muted)}
+    .tag{font-size:10px;color:var(--lime);background:#2b3522;padding:5px 8px;border-radius:99px;white-space:nowrap;font-weight:700;letter-spacing:.05em}
+    .exercise{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0;padding-bottom:0}
+    .check{width:23px;height:23px;border:1.5px solid #59616b;border-radius:8px;display:grid;place-items:center;flex:none;background:transparent;color:#111}
+    .check.on{background:var(--lime);border-color:var(--lime)}.check.on:after{content:"✓";font-size:15px;font-weight:900}
+    .ex-info{flex:1;min-width:0}.ex-name{font-size:14px;font-weight:650}.ex-detail{font-size:11px;color:var(--muted);margin-top:2px}
+    .sets{font-size:12px;color:#c9cdd2;white-space:nowrap}
+    .cycle{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cycle-box{background:var(--panel2);border-radius:15px;padding:14px}.cycle-box strong{font-size:22px;display:block}.cycle-box span{font-size:11px;color:var(--muted)}
+    .pill-btn{border:1px solid var(--line);background:transparent;color:var(--text);padding:9px 13px;border-radius:99px;font-size:12px;font-weight:650}.pill-btn.primary{background:var(--lime);color:#171a13;border-color:var(--lime)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .empty{color:var(--muted);font-size:14px;padding:20px 4px}
+    .log-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.log-row:last-child{border:0}.log-row span{color:var(--muted);font-size:12px}
+    .weight-form{display:flex;gap:8px;margin-top:12px}.weight-form input{min-width:0;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--text)}
+    nav{position:sticky;bottom:0;background:rgba(17,18,20,.92);backdrop-filter:blur(16px);padding:12px 0 calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;border-top:1px solid #292c31;margin:22px -18px 0}
+    nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:4px 14px}nav button.active{color:var(--lime)}
+    .view{display:none}.view.active{display:block}
+    .note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px}
+    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#f4f5f6;color:#111;padding:10px 16px;border-radius:99px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+    @media(min-width:650px){.app{padding-left:28px;padding-right:28px}.hero{padding:28px}.exercise{padding:15px 0}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header><div class="brand">STRONGDAY</div><div class="date" id="todayDate"></div></header>
+  <main>
+    <section id="home" class="view active">
+      <h1>Build strength.<br>Keep it for life.</h1>
+      <p class="sub">A calm, consistent plan. One session at a time.</p>
+      <div class="hero">
+        <div class="eyebrow" id="heroEyebrow">TODAY'S FOCUS</div>
+        <h2 id="heroTitle">Your next session</h2>
+        <p id="heroDesc">Show up. Move well. Leave a little in reserve.</p>
+        <div class="hero-row">
+          <div class="metric"><strong id="doneCount">0/0</strong><span>Exercises complete</span></div>
+          <div class="metric" style="text-align:right"><strong id="weekCount">0</strong><span>Sessions this week</span></div>
+        </div>
+        <div class="progress"><div class="bar" id="dayBar"></div></div>
+      </div>
+      <div class="section-head"><h3>This week</h3><span class="hint">Your rhythm</span></div>
+      <div class="days" id="days"></div>
+      <div class="section-head"><h3 id="workoutHeading">Today's workout</h3><span class="hint" id="workoutMeta"></span></div>
+      <div id="workout"></div>
+      <div class="section-head"><h3>Cardio</h3><span class="hint">Mon · Tue · Thu · Fri</span></div>
+      <div class="card">
+        <div class="cycle">
+          <div class="cycle-box"><strong>25 min</strong><span>Morning ride</span><div class="actions"><button class="pill-btn" id="ride1">Log ride</button></div></div>
+          <div class="cycle-box"><strong>25 min</strong><span>Later ride</span><div class="actions"><button class="pill-btn" id="ride2">Log ride</button></div></div>
+        </div>
+        <p class="note">Keep the pace conversational. On strength days, prioritise lifting if time or energy is limited.</p>
+      </div>
+    </section>
+    <section id="progress" class="view">
+      <h1>Progress,<br>not perfection.</h1><p class="sub">Small signals. Long-term consistency.</p>
+      <div class="card"><div class="card-top"><div><h4>Body weight</h4><div class="meta">Optional · log when useful</div></div><span class="tag">TREND</span></div>
+        <div class="weight-form"><input id="weightInput" type="number" step="0.1" min="1" placeholder="Weight (kg)"><button class="pill-btn primary" id="saveWeight">Save</button></div>
+        <div id="weightLog"></div>
+      </div>
+      <div class="card"><div class="card-top"><div><h4>Training consistency</h4><div class="meta">Completed strength sessions</div></div></div><div class="metric" style="margin-top:12px"><strong id="totalSessions">0</strong><span>All-time sessions</span></div></div>
+      <p class="note">Use the same conditions when weighing in. Look at the trend over several weeks, not a single reading.</p>
+    </section>
+    <section id="plan" class="view">
+      <h1>The plan.</h1><p class="sub">A repeatable four-day strength split.</p>
+      <div class="card"><h4>Monday · Upper A</h4><p class="note">Bench press, seated cable row, shoulder press, lat pulldown, biceps curls, triceps pushdowns, straight-leg raises, glute bridges.</p></div>
+      <div class="card"><h4>Tuesday · Lower A</h4><p class="note">Box squats, Romanian deadlift, supported step-ups, calf raises, plank.</p></div>
+      <div class="card"><h4>Wednesday · Recover</h4><p class="note">Walking, mobility, gentle stretching. Keep it easy.</p></div>
+      <div class="card"><h4>Thursday · Upper B + neck</h4><p class="note">Incline dumbbell press, chest-supported row, lateral raises, face pulls, shrugs, hammer curls, overhead triceps extensions, chin tucks, gentle neck isometrics.</p></div>
+      <div class="card"><h4>Friday · Lower B</h4><p class="note">Leg press, hip thrusts, hamstring curls, supported split squats, farmer's carries, side plank.</p></div>
+      <div class="card"><h4>Saturday · Light knee maintenance</h4><p class="note">Straight-leg raises, glute bridges, calf raises, supported single-leg balance. Skip if fatigued.</p></div>
+      <div class="card"><h4>Sunday · Rest</h4><p class="note">Full rest.</p></div>
+      <p class="note">Start light, leave 2–3 good reps in reserve, and progress gradually. Keep neck work gentle and pain-free. Do not push through joint pain.</p>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-view="home">TODAY</button>
+    <button data-view="progress">PROGRESS</button>
+    <button data-view="plan">PLAN</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const workouts={
+  1:{name:"Upper body A",desc:"Push, pull and arms",items:[["Bench press","3 × 8–10"],["Seated cable row","3 × 10–12"],["Shoulder press","2 × 8–10"],["Lat pulldown","3 × 10–12"],["Biceps curls","3 × 10–12"],["Triceps pushdowns","3 × 10–12"],["Straight-leg raises","2 × 12"],["Glute bridges","2 × 15"]]},
+  2:{name:"Lower body A",desc:"Leg strength and trunk control",items:[["Box squats","3 × 8–10"],["Romanian deadlift","3 × 10"],["Supported step-ups","2 × 8 / leg"],["Calf raises","3 × 15"],["Plank","3 × 30–45 sec"]]},
+  4:{name:"Upper body B + neck",desc:"Upper body, posture and control",items:[["Incline dumbbell press","3 × 10"],["Chest-supported row","3 × 10"],["Lateral raises","3 × 12"],["Face pulls","2 × 15"],["Shrugs","2 × 12"],["Hammer curls","3 × 10–12"],["Overhead triceps extensions","3 × 10–12"],["Chin tucks","2 × 10"],["Gentle neck isometrics","2 × 5 sec / direction"]]},
+  5:{name:"Lower body B",desc:"Hips, legs and carries",items:[["Leg press","3 × 10"],["Hip thrusts","3 × 10"],["Hamstring curls","3 × 12"],["Supported split squats","2 × 8 / leg"],["Farmer's carries","3 × 30 sec"],["Side plank","2 × 30 sec / side"]]},
+  6:{name:"Knee maintenance",desc:"Easy stability work · optional",items:[["Straight-leg raises","2 × 12"],["Glute bridges","2 × 15"],["Calf raises","2 × 15"],["Single-leg balance","2 × 20 sec / leg"]]}
+};
+const key="strongday-v1";
+let state=JSON.parse(localStorage.getItem(key)||'{"checks":{},"rides":{},"weights":[],"sessions":[]}');
+const today=new Date(), dow=today.getDay(), dateKey=today.toISOString().slice(0,10);
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(key,JSON.stringify(state))}
+function dayKey(d){const x=new Date();x.setDate(x.getDate()-x.getDay()+d);return x.toISOString().slice(0,10)}
+function getWorkout(d=dow){return workouts[d]}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1500)}
+function render(){
+  $("todayDate").textContent=today.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+  const w=getWorkout(), id=dateKey, checks=state.checks[id]||[];
+  $("heroTitle").textContent=w?w.name:(dow===3?"Active recovery":dow===0?"Rest and reset":"Recovery day");
+  $("heroDesc").textContent=w?w.desc:"A little movement today. Recovery is part of the programme.";
+  $("heroEyebrow").textContent=w?"TODAY'S FOCUS":"TODAY'S PACE";
+  $("workoutHeading").textContent=w?"Today's workout":"Today's recovery";
+  $("workoutMeta").textContent=w?`${w.items.length} movements`:"No strength session";
+  $("doneCount").textContent=`${checks.length}/${w?w.items.length:0}`;
+  $("dayBar").style.width=(w?checks.length/w.items.length*100:0)+"%";
+  const sessions=Object.keys(state.sessions).filter(k=>state.sessions[k]).length;
+  $("weekCount").textContent=Object.entries(state.sessions).filter(([k,v])=>v&&k>=dayKey(1)&&k<=dayKey(6)).length;
+  $("days").innerHTML=days.map((d,i)=>{const k=dayKey(i),isToday=i===dow,done=!!state.sessions[k];return `<div class="day ${isToday?'active':''} ${done?'done':''}"><b>${d}</b><span>${done?'✓':new Date(k+'T12:00:00').getDate()}</span></div>`}).join("");
+  if(w){$("workout").innerHTML=`<div class="card">${w.items.map((it,i)=>`<div class="exercise"><button class="check ${checks.includes(i)?'on':''}" data-i="${i}" aria-label="Mark ${it[0]} complete"></button><div class="ex-info"><div class="ex-name">${it[0]}</div><div class="ex-detail">Move with control · good form first</div></div><div class="sets">${it[1]}</div></div>`).join("")}</div>`;
+    $("workout").querySelectorAll(".check").forEach(b=>b.onclick=()=>{let a=state.checks[id]||[];const i=+b.dataset.i;a=a.includes(i)?a.filter(x=>x!==i):[...a,i];state.checks[id]=a;if(a.length===w.items.length)state.sessions[id]=true;else delete state.sessions[id];save();render()});
+  }else{$("workout").innerHTML=`<div class="card"><div class="empty">${dow===3?"Walk, move gently and recharge.":"Take the day off. Recovery counts."}</div></div>`}
+  ["ride1","ride2"].forEach((rid,i)=>{const allowed=[1,2,4,5].includes(dow);$(rid).disabled=!allowed;$(rid).textContent=state.rides[id]?.[i]?"Logged ✓":"Log ride";$(rid).className="pill-btn"+(state.rides[id]?.[i]?" primary":"")});
+  $("totalSessions").textContent=Object.values(state.sessions).filter(Boolean).length;
+  $("weightLog").innerHTML=state.weights.slice(-5).reverse().map(x=>`<div class="log-row"><strong>${x.v.toFixed(1)} kg</strong><span>${new Date(x.d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span></div>`).join("")||'<div class="empty">No entries yet.</div>';
+}
+[1,2].forEach((_,i)=>$("ride"+(i+1)).onclick=()=>{state.rides[dateKey]=state.rides[dateKey]||[false,false];state.rides[dateKey][i]=!state.rides[dateKey][i];save();render();toast("Ride updated")});
+$("saveWeight").onclick=()=>{const v=Number($("weightInput").value);if(!v||v<1)return toast("Enter a valid weight");state.weights.push({v,d:dateKey});save();$("weightInput").value="";render();toast("Weight saved")};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));window.scrollTo({top:0,behavior:"smooth"})});
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
